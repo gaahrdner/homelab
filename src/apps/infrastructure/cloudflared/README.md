@@ -24,13 +24,13 @@ Internet → Cloudflare Edge → Tunnel → cloudflared pods → Kubernetes Serv
 - **Backend**: `keeper.keeper:3000` (Keeper calendar sync service)
 - **Purpose**: Public HTTPS origin for Google OAuth callbacks
 
-### litellm (Private — Cloudflare Workers VPC)
+### llm.alderwood.house (Dedicated LiteLLM Tunnel + Workers VPC)
 - **Tunnel ID**: `142408b9-49af-44ed-aa49-70460ca548cf`
 - **Deployment**: `cloudflared-litellm` (2 replicas)
 - **Credentials**: 1Password item `cloudflare-tunnel-litellm` (`mbn7rk3d5gfgofrv3a2zt2tdoe`)
-- **Public Hostname**: None (catch-all `http_status:404`)
-- **Backend**: `litellm.litellm.svc.cluster.local:4000` via Cloudflare Workers VPC Service (`vpc_services`)
-- **Auth**: Scoped LiteLLM virtual key stored in 1Password (`litellm-cloudflare-workers-key`)
+- **Exposed Paths**: `^/(v1/|mcp/)` only (`/ui`, `/key/*`, etc. return `404`)
+- **Backend**: `litellm.litellm.svc.cluster.local:4000` (also registered as Workers VPC Service `01a22931-19ad-7ed2-8f3d-dea473d64d6c`)
+- **Auth**: Scoped LiteLLM virtual key (`models: ["auto_router"]`) stored in 1Password (`litellm-cloudflare-workers-key`), optionally gated by a Cloudflare Access Service Token on `llm.alderwood.house`
 
 ## Configuration
 

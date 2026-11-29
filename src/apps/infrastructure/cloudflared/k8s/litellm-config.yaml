@@ -5,15 +5,18 @@ metadata:
   namespace: cloudflared
 data:
   config.yaml: |
-    # Dedicated private Cloudflare Tunnel for Cloudflare Workers VPC access to LiteLLM.
-    # No public hostnames are exposed; Workers reach litellm.litellm.svc.cluster.local:4000
-    # privately via a Cloudflare Workers VPC Service binding.
+    # Dedicated Cloudflare Tunnel for LiteLLM (llm.alderwood.house + Workers VPC).
+    # Only /v1/* and /mcp/* are exposed on llm.alderwood.house; admin/UI routes return 404.
     tunnel: 142408b9-49af-44ed-aa49-70460ca548cf
     credentials-file: /etc/cloudflared/creds/142408b9-49af-44ed-aa49-70460ca548cf.json
 
     # Metrics for Prometheus
     metrics: 0.0.0.0:2000
 
-    # No public ingress routes — all public HTTP requests return 404.
     ingress:
+      - hostname: llm.alderwood.house
+        path: ^/(v1/|mcp/)
+        service: http://litellm.litellm.svc.cluster.local:4000
+
+      # Catch-all rule (required) — blocks /ui, /key/*, and any other path
       - service: http_status:404
