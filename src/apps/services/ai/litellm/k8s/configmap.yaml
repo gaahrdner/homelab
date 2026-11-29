@@ -128,3 +128,17 @@ data:
         auth_type: "none"
         description: "FastList classifieds search and listing tools"
         allow_all_keys: true
+
+      web_search:
+        url: "http://research-mcp.litellm.svc.cluster.local:8080/web-search/mcp"
+        transport: "http"
+        auth_type: "none"
+        description: "Self-hosted SearXNG web search and public page text extraction"
+        allow_all_keys: true
+
+      propublica_990:
+        url: "http://research-mcp.litellm.svc.cluster.local:8080/propublica-990/mcp"
+        transport: "http"
+        auth_type: "none"
+        description: "ProPublica Nonprofit Explorer (IRS Form 990 search and organization financial filings)"
+        allow_all_keys: true

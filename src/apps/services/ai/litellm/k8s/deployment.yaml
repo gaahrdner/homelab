@@ -13,7 +13,7 @@ spec:
   template:
     metadata:
       annotations:
-        homelab.gaahrdner.com/config-revision: mcp-gateway-20261127
+        homelab.gaahrdner.com/config-revision: mcp-research-20261129
         prometheus.io/scrape: "true"
         prometheus.io/port: "4000"
         prometheus.io/path: /metrics
