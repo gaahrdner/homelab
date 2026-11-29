@@ -92,6 +92,8 @@ spec:
         - containerPort: 3306
           name: mysql
         env:
+        - name: MARIADB_AUTO_UPGRADE
+          value: "1"
         - name: MARIADB_DATABASE
           value: wordpress
         - name: MARIADB_USER
