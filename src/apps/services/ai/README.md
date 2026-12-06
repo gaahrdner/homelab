@@ -10,7 +10,6 @@ This directory is the internal and experimental AI tier for the homelab.
 - `open-webui`: internal chat UI (`http://open-webui.internal`)
 - `hermes`: always-on chat/API/Signal gateway (`http://hermes.internal`)
 - `kagent`: Kubernetes-native CRD agent platform (`http://kagent.internal`)
-- `zeroclaw`: lightweight Rust agent runtime and dashboard (`http://zeroclaw.internal`)
 
 ## Expectations
 
@@ -21,4 +20,4 @@ This directory is the internal and experimental AI tier for the homelab.
 ## Backup Strategy
 
 - Velero covers cluster objects and workload metadata.
-- Longhorn recurring backups cover the persistent volumes used by Open WebUI, LiteLLM PostgreSQL, Hermes, kagent PostgreSQL, and ZeroClaw.
+- Longhorn recurring backups cover the persistent volumes used by Open WebUI, LiteLLM PostgreSQL, Hermes, and kagent PostgreSQL.
