@@ -21,6 +21,33 @@ spec:
         fsGroup: 10000
         seccompProfile:
           type: RuntimeDefault
+      initContainers:
+        - name: seed-config
+          image: busybox:1.38
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10000
+            runAsGroup: 10000
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          command:
+            - /bin/sh
+            - -ec
+            - |
+              if [ ! -s /opt/data/config.yaml ]; then
+                rm -f /opt/data/config.yaml
+                cp /bootstrap/config.yaml /opt/data/config.yaml
+                chmod 0640 /opt/data/config.yaml
+              fi
+          volumeMounts:
+            - name: data
+              mountPath: /opt/data
+            - name: bootstrap
+              mountPath: /bootstrap
+              readOnly: true
       containers:
         - name: hermes
           image: nousresearch/hermes-agent:v0.23.6
@@ -84,9 +111,6 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /opt/data
-            - name: bootstrap
-              mountPath: /opt/data/config.yaml
-              subPath: config.yaml
           readinessProbe:
             httpGet:
               path: /health
