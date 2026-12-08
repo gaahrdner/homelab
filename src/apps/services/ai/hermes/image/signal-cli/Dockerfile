@@ -1,7 +1,7 @@
 FROM eclipse-temurin:25.0.5.1_2-jre
 
 # renovate: datasource=github-releases depName=AsamK/signal-cli extractVersion=^v(?<version>.*)$
-ARG SIGNAL_CLI_VERSION=0.14.10
+ARG SIGNAL_CLI_VERSION=0.14.11
 
 RUN apt-get update \
   && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
