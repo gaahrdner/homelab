@@ -11,18 +11,18 @@ LiteLLM is deployed as the cluster's internal AI gateway.
 
 ## Model Aliases
 
-State as of commit `325d4cd`. All aliases use a literal placeholder upstream `api_key` because the local backends do not require auth; only the gateway master key matters for clients.
+Synced from `~/Code/gx10/litellm/litellm_models.yaml` (Abliterated-Only 2-Tier GX10 Stack). All aliases use a literal placeholder upstream `api_key` because the local backends do not require auth; only the gateway master key matters for clients.
 
-| Alias | Backend | Status |
+| Alias | Backend | Role |
 |---|---|---|
-| `gx10-coding` | geri:8000 — `nvidia/Qwen3.8-27B-NVFP4` (Coding Workhorse) | LIVE — verified completion (0.2s) |
-| `gx10-fast` | freki:8000 — `thinkingmachines/Inkling-2-Mini` (Fast Chat/Reasoning/Vision) | LIVE — verified completion (0.1s) |
-| `gx10-nemotron` | geri:8000 — `nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4` | inert alternate — returns 404 until the backend swaps |
-| `gx10-gemma4` | freki:8000 — `nvidia/Gemma-4-26B-A4B-NVFP4` | inert alternate — returns 404 until the backend swaps |
-| `gx10-qwen38-next` | freki:8000 — `nvidia/Qwen3.8-Flash-Next-FP4-Local` (Linked TP=2) | inert alternate — returns 404 until the backend swaps |
-| `gx10-glm53` | freki:8000 — `nvidia/GLM-5.3-Flash-FP4-Local` (Linked TP=2) | inert alternate — returns 404 until the backend swaps |
-| `gx10-inkling-small` | freki:8000 — `thinkingmachines/Inkling-Small-NVFP4` (Linked TP=2) | inert alternate — returns 404 until the backend swaps |
-| `gx10-image` | freki:8091 — `Qwen/Qwen-Image-2.1-Turbo` (Always-On image gen) | not yet smoke-probed (180s+ request); expects long generation latency |
+| `gx10-coding` | geri:8000 — `satellitedown/Qwen4-35B-A3B-NVFP4-Abliterated` | Split Dual-Lane default: heavy coding / agents / 1M / vision |
+| `gx10-fast` | freki:8000 — `THe-Plague/Qwen3.6-35B-A3B-abliterated-NVFP4-MTP` | Split Dual-Lane default: ultra-fast chat / autocomplete / glue |
+| `gx10-qwen4-abliterated` | geri:8000 — `satellitedown/Qwen4-35B-A3B-NVFP4-Abliterated` | Explicit abliterated alias |
+| `gx10-qwen36-fast-abliterated` | freki:8000 — `THe-Plague/Qwen3.6-35B-A3B-abliterated-NVFP4-MTP` | Explicit abliterated alias |
+| `gx10-inkling-abliterated` | freki:8000 — `mrfakename/Inkling-2-Mini-abliterated` | Explicit abliterated alternate |
+| `gx10-darkstar-abliterated` | geri:8000 — `HangGlidersRule/Darkstar-Qwen3.8-27B-Abliterated-ModelOpt-W4A16-NVFP4-Mixed-FP8` | Explicit abliterated alternate |
+| `gx10-glm53-abliterated` | freki:8000 — `edp1096/Huihui-GLM-5.3-Flash-abliterated-NVFP4` | Linked TP=2 frontier uncensored mode |
+| `gx10-image` | freki:8091 — `Qwen/Qwen-Image-2.1-Turbo` | Always-on image generation |
 
 How alternates load: each GX10 backend (`freki.internal:8000`/`geri.internal:8000`) serves exactly one model at a time. The web control panel at `http://freki.internal:8080` manages the Split Dual-Lane vs Linked TP=2 mode; swapping backends there is what makes an alternate alias answerable. Until the backend serves the model, the alias 404s. The configmap owns the full inventory so the swap is config-ready; do not remove the inert entries.
 

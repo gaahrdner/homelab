@@ -10,74 +10,49 @@ data:
     # Managed via the web control panel at http://freki.internal:8080 (Split Dual-Lane vs Linked TP=2).
 
     model_list:
-      # --- Split Dual-Lane: Dedicated Coding Workhorse (geri:8000) ---
+      # --- Split Dual-Lane (Default 24/7): Heavy Coding / Agents / 1M / Vision (geri:8000) ---
       - model_name: gx10-coding
         litellm_params:
-          model: openai/nvidia/Qwen3.8-27B-NVFP4
+          model: openai/satellitedown/Qwen4-35B-A3B-NVFP4-Abliterated
           api_base: http://geri.internal:8000/v1
           api_key: "EMPTY"
 
-      # --- Split Dual-Lane: Fast Chat / Reasoning / Vision (freki:8000) ---
+      # --- Split Dual-Lane (Default 24/7): Ultra-Fast Chat / Autocomplete / Glue (freki:8000) ---
       - model_name: gx10-fast
         litellm_params:
-          model: openai/thinkingmachines/Inkling-2-Mini
+          model: openai/THe-Plague/Qwen3.6-35B-A3B-abliterated-NVFP4-MTP
           api_base: http://freki.internal:8000/v1
           api_key: "EMPTY"
 
-      # --- Split Security & Uncensored (geri:8000 + freki:8000) ---
-      - model_name: gx10-coding-abliterated
+      # --- Explicit Abliterated Aliases ---
+      - model_name: gx10-qwen4-abliterated
         litellm_params:
-          model: openai/HangGlidersRule/Darkstar-Qwen3.8-27B-Abliterated-ModelOpt-W4A16-NVFP4-Mixed-FP8
+          model: openai/satellitedown/Qwen4-35B-A3B-NVFP4-Abliterated
           api_base: http://geri.internal:8000/v1
           api_key: "EMPTY"
 
-      - model_name: gx10-fast-abliterated
+      - model_name: gx10-qwen36-fast-abliterated
+        litellm_params:
+          model: openai/THe-Plague/Qwen3.6-35B-A3B-abliterated-NVFP4-MTP
+          api_base: http://freki.internal:8000/v1
+          api_key: "EMPTY"
+
+      - model_name: gx10-inkling-abliterated
         litellm_params:
           model: openai/mrfakename/Inkling-2-Mini-abliterated
           api_base: http://freki.internal:8000/v1
           api_key: "EMPTY"
 
-      - model_name: gx10-huihui-abliterated
+      - model_name: gx10-darkstar-abliterated
         litellm_params:
-          model: openai/sakamakismile/Huihui-Qwen3.8-27B-abliterated-NVFP4
+          model: openai/HangGlidersRule/Darkstar-Qwen3.8-27B-Abliterated-ModelOpt-W4A16-NVFP4-Mixed-FP8
           api_base: http://geri.internal:8000/v1
           api_key: "EMPTY"
 
-      # --- Split Dual-Lane Alternates (when swapped via Web Control Panel) ---
-      - model_name: gx10-nemotron
+      # --- Linked TP=2 Frontier Uncensored Mode (served on freki:8000 across both GX10s) ---
+      - model_name: gx10-glm53-abliterated
         litellm_params:
-          model: openai/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4
-          api_base: http://geri.internal:8000/v1
-          api_key: "EMPTY"
-
-      - model_name: gx10-gemma4
-        litellm_params:
-          model: openai/nvidia/Gemma-4-26B-A4B-NVFP4
-          api_base: http://freki.internal:8000/v1
-          api_key: "EMPTY"
-
-      - model_name: gx10-qwen36-fast
-        litellm_params:
-          model: openai/nvidia/Qwen3.6-35B-A3B-NVFP4
-          api_base: http://freki.internal:8000/v1
-          api_key: "EMPTY"
-
-      # --- Linked TP=2 Frontier Modes (served on freki:8000 across both GX10s) ---
-      - model_name: gx10-qwen38-next-1m
-        litellm_params:
-          model: openai/RadixArk/Qwen3.8-Flash-Next-NVFP4
-          api_base: http://freki.internal:8000/v1
-          api_key: "EMPTY"
-
-      - model_name: gx10-qwen38-next
-        litellm_params:
-          model: openai/nvidia/Qwen3.8-Flash-Next-FP4-Local
-          api_base: http://freki.internal:8000/v1
-          api_key: "EMPTY"
-
-      - model_name: gx10-glm53
-        litellm_params:
-          model: openai/nvidia/GLM-5.3-Flash-FP4-Local
+          model: openai/edp1096/Huihui-GLM-5.3-Flash-abliterated-NVFP4
           api_base: http://freki.internal:8000/v1
           api_key: "EMPTY"
 
@@ -100,7 +75,6 @@ data:
       store_model_in_db: true
     router_settings:
       fallbacks:
-        - gx10-fast-abliterated: ["gx10-coding-abliterated"]
         - gx10-fast: ["gx10-coding"]
     litellm_settings:
       drop_params: true

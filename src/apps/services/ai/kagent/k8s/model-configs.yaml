@@ -33,11 +33,11 @@ spec:
 apiVersion: api.kagent.dev/v1alpha3
 kind: ModelConfig
 metadata:
-  name: gx10-coding-abliterated
+  name: gx10-qwen4-abliterated
   namespace: kagent
 spec:
   provider: OpenAI
-  model: gx10-coding-abliterated
+  model: gx10-qwen4-abliterated
   apiKeySecret: litellm-master-key
   apiKeySecretKey: master-key
   stream: true
@@ -48,11 +48,11 @@ spec:
 apiVersion: api.kagent.dev/v1alpha3
 kind: ModelConfig
 metadata:
-  name: gx10-fast-abliterated
+  name: gx10-qwen36-fast-abliterated
   namespace: kagent
 spec:
   provider: OpenAI
-  model: gx10-fast-abliterated
+  model: gx10-qwen36-fast-abliterated
   apiKeySecret: litellm-master-key
   apiKeySecretKey: master-key
   stream: true
@@ -63,11 +63,11 @@ spec:
 apiVersion: api.kagent.dev/v1alpha3
 kind: ModelConfig
 metadata:
-  name: gx10-huihui-abliterated
+  name: gx10-inkling-abliterated
   namespace: kagent
 spec:
   provider: OpenAI
-  model: gx10-huihui-abliterated
+  model: gx10-inkling-abliterated
   apiKeySecret: litellm-master-key
   apiKeySecretKey: master-key
   stream: true
@@ -78,11 +78,11 @@ spec:
 apiVersion: api.kagent.dev/v1alpha3
 kind: ModelConfig
 metadata:
-  name: gx10-nemotron
+  name: gx10-darkstar-abliterated
   namespace: kagent
 spec:
   provider: OpenAI
-  model: gx10-nemotron
+  model: gx10-darkstar-abliterated
   apiKeySecret: litellm-master-key
   apiKeySecretKey: master-key
   stream: true
@@ -93,71 +93,11 @@ spec:
 apiVersion: api.kagent.dev/v1alpha3
 kind: ModelConfig
 metadata:
-  name: gx10-gemma4
+  name: gx10-glm53-abliterated
   namespace: kagent
 spec:
   provider: OpenAI
-  model: gx10-gemma4
-  apiKeySecret: litellm-master-key
-  apiKeySecretKey: master-key
-  stream: true
-  openAI:
-    apiFormat: chatCompletions
-    baseUrl: http://litellm.litellm.svc.cluster.local:4000/v1
----
-apiVersion: api.kagent.dev/v1alpha3
-kind: ModelConfig
-metadata:
-  name: gx10-qwen36-fast
-  namespace: kagent
-spec:
-  provider: OpenAI
-  model: gx10-qwen36-fast
-  apiKeySecret: litellm-master-key
-  apiKeySecretKey: master-key
-  stream: true
-  openAI:
-    apiFormat: chatCompletions
-    baseUrl: http://litellm.litellm.svc.cluster.local:4000/v1
----
-apiVersion: api.kagent.dev/v1alpha3
-kind: ModelConfig
-metadata:
-  name: gx10-qwen38-next-1m
-  namespace: kagent
-spec:
-  provider: OpenAI
-  model: gx10-qwen38-next-1m
-  apiKeySecret: litellm-master-key
-  apiKeySecretKey: master-key
-  stream: true
-  openAI:
-    apiFormat: chatCompletions
-    baseUrl: http://litellm.litellm.svc.cluster.local:4000/v1
----
-apiVersion: api.kagent.dev/v1alpha3
-kind: ModelConfig
-metadata:
-  name: gx10-qwen38-next
-  namespace: kagent
-spec:
-  provider: OpenAI
-  model: gx10-qwen38-next
-  apiKeySecret: litellm-master-key
-  apiKeySecretKey: master-key
-  stream: true
-  openAI:
-    apiFormat: chatCompletions
-    baseUrl: http://litellm.litellm.svc.cluster.local:4000/v1
----
-apiVersion: api.kagent.dev/v1alpha3
-kind: ModelConfig
-metadata:
-  name: gx10-glm53
-  namespace: kagent
-spec:
-  provider: OpenAI
-  model: gx10-glm53
+  model: gx10-glm53-abliterated
   apiKeySecret: litellm-master-key
   apiKeySecretKey: master-key
   stream: true
